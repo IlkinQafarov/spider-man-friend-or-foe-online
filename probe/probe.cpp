@@ -801,8 +801,8 @@ static bool openNetworkConnection(){
         coop::Digest build={},scenario={};const char* digest="ebd30047d7e58c95bf7dc4bd1fb4a5780e16aa472b61c25a8c421632662083db";
         for(unsigned i=0;i<32;i++){unsigned byte=0;sscanf(digest+i*2,"%2x",&byte);build[i]=(BYTE)byte;}
         if(networkContentVerified)build=networkContent;
-        // Private scenario tag: Tokyo1/1, seed8466,60Hz,delay3,combat bot2.
-        scenario[0]=13;scenario[1]=0x21;scenario[2]=0x12;scenario[3]=60;scenario[4]=(BYTE)networkDelay();scenario[5]=networkPathSync?1:0;scenario[6]=networkAmbientSplit?1:0;scenario[7]=humanInputMode?1:0;scenario[8]=humanInputFixture?1:0;
+        // Scenario 14 also requires the same post-pause input ownership on both seats.
+        scenario[0]=14;scenario[1]=0x21;scenario[2]=0x12;scenario[3]=60;scenario[4]=(BYTE)networkDelay();scenario[5]=networkPathSync?1:0;scenario[6]=networkAmbientSplit?1:0;scenario[7]=humanInputMode?1:0;scenario[8]=humanInputFixture?1:0;
         memcpy(scenario.data()+12,&networkFrameLimit,sizeof(networkFrameLimit));
         unsigned areaHash=0;if(!campaignMode){areaHash=2166136261u;for(const char* c=networkArea;*c;c++)areaHash=(areaHash^(BYTE)*c)*16777619u;}memcpy(scenario.data()+16,&areaHash,sizeof(areaHash));
         scenario[20]=campaignMode?1:0;scenario[21]=campaignFixture?1:0;scenario[22]=campaignJoinPending?1:0;

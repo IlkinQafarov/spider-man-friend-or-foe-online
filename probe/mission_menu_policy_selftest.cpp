@@ -8,10 +8,13 @@ int main() {
         {128,0,0,false,false}, {128,0,10,false,false}, {128,1,10,false,true}, {128,5,16,true,false},
         {128,1,16,false,true}, {128,0,8,false,true},
         {16,1,14,false,false}, {32,1,14,false,false},
-        {128,0,16,true,false}, {128,5,0,true,true}
+        {128,0,16,true,false}, {128,5,0,true,true},
+        {128,1,28,false,true}, {128,0,28,false,false}
     };
     for(const auto& c:cases) if(coop::MissionMenuActive(c.flow,c.mode,c.scene,c.movie)!=c.active) {
-        std::puts("MISSION_MENU_POLICY_FAIL native phase/movie classification"); return 1;
+        std::printf("MISSION_MENU_POLICY_FAIL flow=%u mode=%u scene=%u movie=%u expected_active=%u\n",
+            c.flow,c.mode,c.scene,c.movie?1u:0u,c.active?1u:0u);
+        return 1;
     }
     // Same session host on either endpoint, even after the avatars swap.
     for(unsigned role=1;role<=2;++role) for(unsigned avatar=0;avatar<=1;++avatar) for(bool menu:{false,true}) {
@@ -33,5 +36,6 @@ int main() {
     coop::Actions host={},peer={};peer.fill(1);
     coop::ApplyMissionMenuOwnership(host,peer,false,8);
     if(peer[8]!=0||peer[5]!=1){std::puts("MISSION_MENU_POLICY_FAIL native pause remap");return 1;}
-    std::puts("MISSION_MENU_POLICY_PASS phases=12 endpoints/avatar/menu=8 actions=28 native-pause-remap");return 0;
+    std::printf("MISSION_MENU_POLICY_PASS phases=%zu endpoints/avatar/menu=8 actions=28 native-pause-remap\n",
+        sizeof(cases)/sizeof(cases[0]));return 0;
 }
