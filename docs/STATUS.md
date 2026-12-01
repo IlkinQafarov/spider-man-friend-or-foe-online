@@ -1,6 +1,19 @@
 # Status and evidence
 
-Snapshot: **4 November 2026**. The player pre-release is [v1.3.0-beta](https://github.com/IlkinQafarov/spider-man-friend-or-foe-online/releases/tag/v1.3.0-beta), scenario 13 / wire protocol 6. Live joining is enabled by default for retail campaigns; research fixtures remain excluded from the player build. Both peers need the same release.
+**2 December 2026.** The current player prerelease uses scenario 14 and wire protocol 6. Both players need the same release. [v1.3.1-beta](https://github.com/IlkinQafarov/spider-man-friend-or-foe-online/releases/tag/v1.3.1-beta)
+
+## v1.3.1-beta — movement after mission pause
+
+The guest's movement was dropped when native gameplay resumed while the pause screen was still registered. The fix restores guest movement at resume and preserves the host's control of pause, including after a character swap. The handshake rejects older scenarios.
+
+| Local check | Result |
+| --- | --- |
+| Native pause with keyboard and XInput fixtures | 3,600 matching frames, restored guest movement, and normal game, launcher and mock relay exits |
+| Pause after swapping characters | 1,800 matching frames. The guest's Pause action was ignored before and after swapping. The host paused from the second slot, then both avatars moved on held and fresh inputs after resume. |
+| Shortened Tokyo 1 ending and sidekick selection | 4,201 matching frames through the Black Cat cutscene, results, hub return and Tokyo 2. Both games respawned Silver Sable in the hub and brought her into Tokyo 2. |
+| Hub Esc and sidekick cancellation | Both players kept moving through simulated Esc. The guest's Accept on a locked row left the menu open, and Cancel preserved the selected sidekick. |
+
+The reported Tokyo 1 shutdown, hub movement loss, and sidekick selection failure did not reproduce in the local checks. Full ordinary Tokyo 1 play, asymmetric cutscene skipping, physical-input Steam tests, and Player 2 respawn after completing Tokyo 2 or later missions remain open.
 
 ## v1.3.0-beta: rooftop, comic-paper menus, cancellable verification and DVD support
 

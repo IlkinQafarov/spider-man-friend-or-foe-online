@@ -4,7 +4,11 @@
 
 Two friends, two Windows game instances, and an independent English or Russian language choice on each PC. This project connects the game's native two-player controls through a synchronized input stream.
 
-**Beta · active development.** Player builds are on the [Releases](https://github.com/IlkinQafarov/spider-man-friend-or-foe-online/releases) page (the newest is v1.3.0-beta; expect some bugs). No game files or Steam libraries are distributed here: you need your own copy of the game. The launcher's play mode uses the native campaign route; the bounded Tokyo scenario remains for automated connection checks.
+**Beta · active development.** The latest player build is v1.3.1-beta. Bring your own copy of the game and a Steam installation. The launcher's play mode uses the native campaign route. The bounded Tokyo scenario remains available for automated connection checks. [Releases](https://github.com/IlkinQafarov/spider-man-friend-or-foe-online/releases)
+
+## v1.3.1-beta — movement after mission pause
+
+The guest regains movement when the host resumes a mission, including after the players swap characters. Both players need v1.3.1-beta to connect. The movement fix passed paired tests on one PC with simulated input. See [verification and limits](docs/STATUS.md).
 
 ## v1.3.0-beta: rooftop launcher, comic-paper menus and original DVD support
 
